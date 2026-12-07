@@ -1,0 +1,12 @@
+agent-skills@addy-agent-skills
+bama@bama
+claude-code-setup@claude-plugins-official
+frontend-design@claude-plugins-official
+hookify@claude-plugins-official
+ponytail@ponytail
+ralph-loop@claude-plugins-official
+skill-creator@claude-plugins-official
+superpowers@claude-plugins-official
+task-observer@one-skill-to-rule-them-all
+ui-ux-pro-max@ui-ux-pro-max-skill
+unslop@heydamir
