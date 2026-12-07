@@ -8,7 +8,16 @@ gh auth login
 git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-config
 ~/Projects/claude-config/install.sh
 ```
-전제: git, jq, Node(npx), Claude Code. 선택: uv(markitdown), godot, KimiCU.app.
+전제: git, jq, curl, **Node 20 이상**(npx), uv, Claude Code. 선택: godot, KimiCU.app(macOS).
+- 저장소가 비공개라 clone 전에 `gh auth login` 이 필요하다.
+- macOS: Homebrew가 있으면 `Brewfile` 로 나머지 CLI를 설치한다.
+- Linux 서버: brew 대신 직접 설치한다. 예) Ubuntu
+  `sudo apt-get install -y git jq curl ffmpeg pandoc poppler-utils imagemagick tmux` ,
+  Node 20+ 는 NodeSource·nvm 으로(apt 기본 Node 18 은 playwright MCP가 실패),
+  uv 는 `curl -LsSf https://astral.sh/uv/install.sh | sh` .
+  playwright MCP·gstack 브라우저를 쓰려면 Chromium 시스템 라이브러리가 필요하다: `sudo npx playwright install-deps chromium`.
+- gstack은 설치 시점의 최신판을 받는다(이 PC와 일부 스킬 이름이 다를 수 있음). 업데이트는 `/gstack-upgrade`.
+- 설치 로그의 `경고:` 줄만 확인하면 된다. 다시 실행해도 안전하다.
 
 ## 구성
 | 경로 | 설치 방식 |

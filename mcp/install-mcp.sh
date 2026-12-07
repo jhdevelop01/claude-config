@@ -5,6 +5,8 @@ command -v claude >/dev/null || { echo "claude 미설치" >&2; exit 1; }
 
 add() { local n=$1; shift; claude mcp remove "$n" -s user >/dev/null 2>&1 || true; echo "→ $n"; claude mcp add "$n" -s user "$@"; }
 
+node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
+[ "$node_major" -ge 20 ] || echo "경고: playwright MCP는 Node 20 이상 필요(현재 ${node_major:-없음}) — 연결 실패함" >&2
 add playwright -- npx -y @playwright/mcp@latest
 add prompts-chat --transport http https://prompts.chat/api/mcp
 

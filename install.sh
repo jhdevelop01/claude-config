@@ -37,7 +37,8 @@ if command -v brew >/dev/null; then brew bundle --file "$REPO/Brewfile" || echo 
 else echo "brew 없음: Brewfile 건너뜀 (macOS 외 환경은 수동 설치)" >&2; fi
 if command -v uv >/dev/null; then
   grep -vE '^\s*(#|$)' "$REPO/uv-tools.txt" | while read -r spec; do
-    uv tool install "$spec" >/dev/null 2>&1 && echo "uv tool: ${spec%% *}" || echo "경고: uv tool 실패 $spec" >&2
+    read -ra args <<< "$spec"   # 줄 안의 --python 같은 옵션을 인자로 나눈다(glob 확장 없음: headroom-ai[all])
+    uv tool install "${args[@]}" >/dev/null 2>&1 && echo "uv tool: ${args[0]}" || echo "경고: uv tool 실패 $spec" >&2
   done
 fi
 
@@ -52,14 +53,19 @@ while IFS=$'\t' read -r name url path; do
 done < "$REPO/external-skills.tsv"
 
 # gstack (자체 setup이 gstack-* 스킬과 훅을 만든다)
-if [ ! -d "$C/skills/gstack" ]; then
-  git clone -q https://github.com/garrytan/gstack.git "$C/skills/gstack"
-  (cd "$C/skills/gstack" && ./setup) || echo "경고: gstack setup 실패 — 수동 실행 필요" >&2
+[ -d "$C/skills/gstack" ] || git clone -q https://github.com/garrytan/gstack.git "$C/skills/gstack"
+# setup이 앞서 실패했으면 gstack-* 스킬이 없다 → 재실행 시 다시 시도.
+# --yes: 비대화형에서 bun 자동 설치 / --prefix --pack full: 이 PC처럼 gstack-* 이름으로 전체 설치(기본은 Core 10개)
+if [ ! -e "$C/skills/gstack-review" ]; then
+  (cd "$C/skills/gstack" && ./setup --yes --prefix --pack full --no-skill-routing --no-skill-contracts) || echo "경고: gstack setup 실패 — cd ~/.claude/skills/gstack && ./setup" >&2
 fi
 
 # 플러그인 (마켓플레이스는 settings.json 의 extraKnownMarketplaces 로 등록됨)
 if command -v claude >/dev/null; then
-  claude plugin marketplace add anthropics/claude-plugins-official >/dev/null 2>&1 || true
+  # settings.json 에 선언만 된 마켓플레이스는 CLI가 받아 오지 않는다 → 직접 add 해야 플러그인이 설치된다
+  for m in anthropics/claude-plugins-official $(jq -r '.extraKnownMarketplaces // {} | .[].source.repo // empty' "$C/settings.json" 2>/dev/null); do
+    claude plugin marketplace add "$m" >/dev/null 2>&1 || true
+  done
   while read -r p; do [ -n "$p" ] && { claude plugin install "$p" >/dev/null 2>&1 && echo "플러그인: $p" || echo "경고: 플러그인 실패 $p" >&2; }; done < "$REPO/plugins.txt"
   bash "$REPO/mcp/install-mcp.sh"
 else echo "claude 미설치: 플러그인·MCP 건너뜀"; fi

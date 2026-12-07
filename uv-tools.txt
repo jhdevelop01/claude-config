@@ -1,9 +1,11 @@
-# uv tool install 인자(한 줄에 하나). 스킬·MCP가 쓰는 파이썬 CLI
-agent-reach @ https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+# uv tool install 인자(한 줄에 하나, 공백으로 옵션 구분). 스킬·MCP가 쓰는 파이썬 CLI
+# --python: 이 PC와 같은 버전. 지정하지 않으면 uv가 최신(3.15)을 골라 wheel 없는 의존성 빌드가 실패한다(Linux kimi-cli 확인)
+agent-reach@https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
 graphifyy
-mineru>=4.0,<5
-markitdown-mcp==0.0.1a8
-skillspector @ git+https://github.com/NVIDIA/skillspector.git
-headroom-ai[all]
-kimi-cli
+mineru>=4.0,<5 --python 3.12
+# markitdown-mcp: 버전 고정(==0.0.1a8)하면 macOS에서 의존성 해석이 실패한다
+markitdown-mcp
+skillspector@git+https://github.com/NVIDIA/skillspector.git --python 3.13
+headroom-ai[all] --python 3.13
+kimi-cli --python 3.13
 yt-dlp
