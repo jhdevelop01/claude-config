@@ -40,6 +40,8 @@ cd ./03_sources/claude-config && ./install.sh
 
 참고
 - macOS는 Homebrew가 있으면 `install.sh`가 `Brewfile`로 나머지 CLI도 설치한다.
+  `Brewfile` 아래쪽 "개발 환경 전체"(터미널 앱 5개, 에디터, npm 전역 등)까지 모두 설치된다.
+  필요 없는 줄은 `./install.sh` 실행 전에 지운다(Claude Code 도구는 위쪽 줄만 있으면 된다).
 - 설치 로그의 `경고:` 줄만 확인하면 된다. 원인을 고치고 다시 실행해도 안전하다.
 - gstack은 설치 시점의 최신판을 받는다(이 PC와 일부 스킬 이름이 다를 수 있음). 업데이트는 `/gstack-upgrade`.
 - 이후 바뀐 내용 반영(받은 폴더 안에서):
