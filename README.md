@@ -14,12 +14,15 @@ git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-con
 | 경로 | 설치 방식 |
 |---|---|
 | `CLAUDE.md`, `hooks/`, `agents/`, `commands/`, `agent-tools/` | `~/.claude/` 에 심볼릭 링크 |
-| `skills/<이름>` (직접 만든·관리하는 스킬 38개) | `~/.claude/skills/<이름>` 에 하나씩 링크 |
+| `skills/<이름>` (직접 만든·관리하는 스킬 40개, agent-reach·graphify 포함) | `~/.claude/skills/<이름>` 에 하나씩 링크 |
 | `settings.template.json` | `__HOME__` 을 `$HOME` 으로 바꿔 `~/.claude/settings.json` 생성(복사) |
 | `external-skills.tsv` (이름·저장소·경로) | 원본 저장소에서 폴더만 복사 |
 | gstack | `garrytan/gstack` clone 후 `./setup` |
 | `plugins.txt` | `claude plugin install` |
 | `mcp/install-mcp.sh` | user 범위 MCP 5개 등록 |
+| `Brewfile` | 스킬·MCP·훅이 쓰는 CLI (`brew bundle`) |
+| `uv-tools.txt` | agent-reach, graphify, mineru 등 파이썬 CLI (`uv tool install`) |
+| `agent-teams-protocol.md` | `~/.claude/` 에 링크 |
 
 - 기존 파일은 `~/.claude/backups/claude-config-<시각>/` 으로 옮기고 지우지 않는다. 재실행해도 안전하다.
 - 링크라서 PC에서 스킬·훅을 고치면 이 저장소가 바로 바뀐다 → `git commit`만 하면 된다.
@@ -29,8 +32,8 @@ git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-con
 
 ## 포함하지 않는 것
 - 계정 동기화 항목(claude.ai 커넥터, `anthropic-skills:*`, `data` 플러그인): 로그인하면 따라온다.
-- graphify, agent-reach 스킬: 각 도구(`uv tool install graphifyy`, `agent-reach`)가 설치한다.
-- brew·npm·uv 패키지, 앱.
+- 프로젝트 폴더 안의 설정(프로젝트 `.claude/settings.local.json`, 프로젝트 MCP·훅): 각 프로젝트 저장소에 둔다.
+- Claude 앱·계정에 딸린 것(내장 도구, Desktop 확장, KimiCU.app 같은 앱).
 
 ## 직접 만든 스킬: plan-do 계열
 `plan-do`, `plan-check`, `plan-do-code`, `plan-do-project` 와 훅 `hooks/plan-guard-v2.sh`, `hooks/plan-audit.sh` 가 한 세트다.

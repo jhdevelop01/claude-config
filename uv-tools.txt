@@ -1,0 +1,9 @@
+# uv tool install 인자(한 줄에 하나). 스킬·MCP가 쓰는 파이썬 CLI
+agent-reach @ https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+graphifyy
+mineru>=4.0,<5
+markitdown-mcp==0.0.1a8
+skillspector @ git+https://github.com/NVIDIA/skillspector.git
+headroom-ai[all]
+kimi-cli
+yt-dlp

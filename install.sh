@@ -19,6 +19,7 @@ link() { # link <src> <dst>
 }
 
 link "$REPO/CLAUDE.md"   "$C/CLAUDE.md"
+link "$REPO/agent-teams-protocol.md" "$C/agent-teams-protocol.md"
 for d in hooks agents commands agent-tools; do link "$REPO/$d" "$C/$d"; done
 for s in "$REPO"/skills/*/; do s=${s%/}; link "$s" "$C/skills/$(basename "$s")"; done
 chmod +x "$REPO"/hooks/*.sh
@@ -30,6 +31,15 @@ if [ ! -f "$C/settings.json" ] || ! cmp -s <(sed "s#__HOME__#$HOME#g" "$REPO/set
 fi
 
 [ "${1:-}" = "--links" ] && exit 0
+
+# 스킬·MCP가 쓰는 CLI
+if command -v brew >/dev/null; then brew bundle --file "$REPO/Brewfile" || echo "경고: brew bundle 일부 실패" >&2
+else echo "brew 없음: Brewfile 건너뜀 (macOS 외 환경은 수동 설치)" >&2; fi
+if command -v uv >/dev/null; then
+  grep -vE '^\s*(#|$)' "$REPO/uv-tools.txt" | while read -r spec; do
+    uv tool install "$spec" >/dev/null 2>&1 && echo "uv tool: ${spec%% *}" || echo "경고: uv tool 실패 $spec" >&2
+  done
+fi
 
 # 외부 스킬: 원본 저장소에서 해당 폴더만 복사(이미 있으면 건너뜀)
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
