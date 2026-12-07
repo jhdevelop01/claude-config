@@ -31,3 +31,10 @@ git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-con
 - 계정 동기화 항목(claude.ai 커넥터, `anthropic-skills:*`, `data` 플러그인): 로그인하면 따라온다.
 - graphify, agent-reach 스킬: 각 도구(`uv tool install graphifyy`, `agent-reach`)가 설치한다.
 - brew·npm·uv 패키지, 앱.
+
+## 직접 만든 스킬: plan-do 계열
+`plan-do`, `plan-check`, `plan-do-code`, `plan-do-project` 와 훅 `hooks/plan-guard-v2.sh`, `hooks/plan-audit.sh` 가 한 세트다.
+- 훅은 스킬 frontmatter에서 `$HOME/.claude/hooks/plan-guard-v2.sh` 로 등록되므로 `install.sh` 가 `hooks/` 를 링크해야 동작한다.
+- 필요: bash, awk, **jq**.
+- `plan-do-project` 는 `agents/planner.md`, `plan-do-code` 는 superpowers 플러그인(`plugins.txt`)을 쓴다.
+- 체크리스트 위치: 프로젝트 루트의 `__imsi/plans` 또는 `__ClaudeCodeCLI/plans`.

@@ -6,6 +6,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"; C="$HOME/.claude"; TS=$(date +%Y%m%d-%H%M%S)
 mkdir -p "$C/skills"
+command -v jq >/dev/null || echo "경고: jq 없음 — plan-do 훅이 동작하지 않는다 (brew install jq)" >&2
 
 link() { # link <src> <dst>
   local src=$1 dst=$2
