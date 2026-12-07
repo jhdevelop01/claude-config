@@ -78,4 +78,4 @@ cd ./03_sources/claude-config && ./install.sh
 - 훅은 스킬 frontmatter에서 `$HOME/.claude/hooks/plan-guard-v2.sh` 로 등록되므로 `install.sh` 가 `hooks/` 를 링크해야 동작한다.
 - 필요: bash, awk, **jq**.
 - `plan-do-project` 는 `agents/planner.md`, `plan-do-code` 는 superpowers 플러그인(`plugins.txt`)을 쓴다.
-- 체크리스트 위치: 프로젝트 루트의 `__imsi/plans` 또는 `__ClaudeCodeCLI/plans`.
+- 체크리스트 위치: 프로젝트 루트의 `__imsi/plans`.
