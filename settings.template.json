@@ -88,6 +88,12 @@
         "source": "github",
         "repo": "heydamir/unslop"
       }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
     }
   },
   "modelSettings": {
