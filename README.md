@@ -21,7 +21,7 @@ git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-con
 | `plugins.txt` | `claude plugin install` |
 | `mcp/install-mcp.sh` | user 범위 MCP 5개 등록 |
 
-- 기존 파일은 `<이름>.bak.<시각>` 으로 옮기고 지우지 않는다. 재실행해도 안전하다.
+- 기존 파일은 `~/.claude/backups/claude-config-<시각>/` 으로 옮기고 지우지 않는다. 재실행해도 안전하다.
 - 링크라서 PC에서 스킬·훅을 고치면 이 저장소가 바로 바뀐다 → `git commit`만 하면 된다.
 - `settings.json`은 Claude Code가 직접 고쳐 쓰므로 링크하지 않는다. 바꿨다면
   `sed "s#$HOME#__HOME__#g" ~/.claude/settings.json > settings.template.json` 로 반영.

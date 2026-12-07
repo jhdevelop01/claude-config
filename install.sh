@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 이 저장소의 Claude Code 설정을 ~/.claude 에 심볼릭 링크로 설치한다.
-# 기존 파일은 <이름>.bak.<시각> 으로 옮기고, 지우지 않는다. 재실행 안전.
+# 기존 파일은 ~/.claude/backups/claude-config-<시각>/ 으로 옮기고, 지우지 않는다. 재실행 안전.
 #   ./install.sh            링크 + 외부 스킬 + gstack + 플러그인 + MCP
 #   ./install.sh --links    링크만
 set -euo pipefail
@@ -10,7 +10,10 @@ mkdir -p "$C/skills"
 link() { # link <src> <dst>
   local src=$1 dst=$2
   [ "$(readlink "$dst" 2>/dev/null)" = "$src" ] && return
-  [ -e "$dst" ] || [ -L "$dst" ] && mv "$dst" "$dst.bak.$TS"
+  # 백업은 ~/.claude/backups 아래로: skills/ 안에 남기면 .bak 폴더도 스킬로 읽힌다
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    local b="$C/backups/claude-config-$TS/${dst#$C/}"; mkdir -p "$(dirname "$b")"; mv "$dst" "$b"
+  fi
   ln -s "$src" "$dst"; echo "링크: $dst"
 }
 
