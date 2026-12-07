@@ -23,10 +23,14 @@ Claude Code 개인 설정(직접 만든 스킬·훅·에이전트·커맨드·CL
 **2. Claude 로그인** — `claude` 실행 → 로그인 → `/exit`
 
 **3. 받기 + 설치**
+작업할 폴더(예: 홈)에서 실행한다.
 ```bash
-git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-config
-cd ~/Projects/claude-config && ./install.sh
+git clone https://github.com/jhdevelop01/claude-config.git ./03_sources/claude-config
+cd ./03_sources/claude-config && ./install.sh
 ```
+- 위치는 어디든 된다: `install.sh`는 자기가 있는 폴더를 기준으로 동작한다.
+- **받은 폴더를 옮기거나 지우지 않는다.** `~/.claude`의 스킬·훅·CLAUDE.md가 이 폴더를 가리키는 링크라서, 폴더가 없어지면 함께 사라진다.
+- 한 PC에 한 곳만 받는다. 두 곳에서 번갈아 실행하면 마지막에 실행한 폴더로 링크가 바뀐다.
 
 **4. 확인** — Claude Code를 다시 열고 `/plan-do` 등 스킬이 보이는지, `claude mcp list`로 MCP 연결을 본다.
 
@@ -36,7 +40,13 @@ cd ~/Projects/claude-config && ./install.sh
 - macOS는 Homebrew가 있으면 `install.sh`가 `Brewfile`로 나머지 CLI도 설치한다.
 - 설치 로그의 `경고:` 줄만 확인하면 된다. 원인을 고치고 다시 실행해도 안전하다.
 - gstack은 설치 시점의 최신판을 받는다(이 PC와 일부 스킬 이름이 다를 수 있음). 업데이트는 `/gstack-upgrade`.
-- 이후 바뀐 내용 반영: `cd ~/Projects/claude-config && git pull && ./install.sh --links`
+- 이후 바뀐 내용 반영(받은 폴더 안에서):
+  ```bash
+  git pull && ./install.sh
+  ```
+  내 스킬·훅은 링크라서 `git pull`만으로 최신이 되고, `./install.sh`는 새로 추가된 스킬·도구를 설치한다.
+  이미 설치된 외부 스킬·gstack·플러그인·uv 도구는 건너뛴다(업데이트: `/gstack-upgrade`, `claude plugin update <이름>`, `uv tool upgrade --all`).
+- 다른 PC에서 스킬을 고쳤다면 그 PC의 받은 폴더에서 커밋·푸시해야 이쪽에서 `git pull`로 받는다.
 
 ## 구성
 | 경로 | 설치 방식 |
