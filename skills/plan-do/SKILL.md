@@ -27,7 +27,7 @@ Stop 훅(`~/.claude/hooks/plan-guard-v2.sh`, 이 스킬 frontmatter에서 등록
   - 코드 프로젝트에서 명세가 이미 있을 때: `/plan-do-code`
 
 ## 3. 체크리스트 등록 — 파일 + 할 일 도구 둘 다
-- 파일: `<plans>/YYYYMMDD-HHMM-<slug>.md`를 **Write 도구로** 만든다. `<plans>`는 프로젝트 루트에 `__imsi/`가 있으면 `$CLAUDE_PROJECT_DIR/__imsi/plans`, 없으면 `$CLAUDE_PROJECT_DIR/__ClaudeCodeCLI/plans`다(훅과 같은 규칙). 훅은 이 세션이 Write/Edit로 쓴 이 폴더의 파일만 본다. 실행 환경(CLI·VSCode·Desktop)과 관계없이 이 경로를 쓴다.
+- 파일: `<plans>/YYYYMMDD-HHMM-<slug>.md`를 **Write 도구로** 만든다. `<plans>`는 `$CLAUDE_PROJECT_DIR/__imsi/plans`다(훅과 같은 경로, 없으면 Write가 만든다). 훅은 이 세션이 Write/Edit로 쓴 이 폴더의 파일만 본다. 실행 환경(CLI·VSCode·Desktop)과 관계없이 이 경로를 쓴다.
   ```markdown
   # <요청 한 줄 요약>
   원문: "<사용자 요청 전문>"

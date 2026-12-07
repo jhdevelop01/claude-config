@@ -5,7 +5,7 @@ description: plan-do 체크리스트가 빠짐없이, 근거 있게 처리됐는
 
 # plan-check
 
-1. 대상: 인자로 받은 경로. 없으면 가장 최근 체크리스트(프로젝트 루트 기준): `__imsi/`가 있으면 `ls -t __imsi/plans/*.md | head -1`, 없으면 `ls -t __ClaudeCodeCLI/plans/*.md | head -1`. "전체"면 그 폴더의 모든 `.md`.
+1. 대상: 인자로 받은 경로. 없으면 가장 최근 체크리스트(프로젝트 루트 기준): `ls -t __imsi/plans/*.md | head -1`. "전체"면 그 폴더의 모든 `.md`.
 2. 대상마다 `~/.claude/hooks/plan-audit.sh <파일>`을 실행하고 출력을 그대로 보여 준다. 스크립트가 보는 규칙:
    - 미완료 `- [ ]`가 없다
    - `[x]`마다 `근거:`, `[~]`마다 `보류:` 사유가 있다

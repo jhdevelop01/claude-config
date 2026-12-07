@@ -19,7 +19,7 @@ hooks:
 
 ## 2·3. 계획과 체크리스트 — writing-plans로 한 파일에
 - Skill 도구로 `superpowers:writing-plans`를 불러 그 지침대로 계획을 쓴다. 아래만 바꾼다(사용자 지정이 그 스킬의 기본값보다 우선한다).
-  - 저장: `<plans>/YYYYMMDD-HHMM-<slug>.md`에 Write 도구로 쓴다. `<plans>`는 plan-do §3과 같다(`__imsi/`가 있으면 `__imsi/plans`, 없으면 `__ClaudeCodeCLI/plans`). 이 파일이 곧 체크리스트이므로 따로 만들지 않는다.
+  - 저장: `<plans>/YYYYMMDD-HHMM-<slug>.md`에 Write 도구로 쓴다. `<plans>`는 plan-do §3과 같다(`__imsi/plans`). 이 파일이 곧 체크리스트이므로 따로 만들지 않는다.
   - 파일 맨 위, writing-plans 머리 앞에 plan-do 머리를 둔다.
     ```markdown
     # <요청 한 줄 요약>

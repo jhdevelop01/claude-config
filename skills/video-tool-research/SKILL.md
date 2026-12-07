@@ -11,7 +11,7 @@ description: Fact-check a video (YouTube / Shorts / any yt-dlp URL) that introdu
 
 ## 0. 경로 정하기
 
-- 출력 폴더 `OUT`: 현재 프로젝트의 CLAUDE.md에 산출물 위치 규칙이 있으면 따른다(예: `__ClaudeDesktop/yt_<videoId>/`). 없으면 `./video_research/<videoId>/`.
+- 출력 폴더 `OUT`: 현재 프로젝트의 CLAUDE.md에 산출물 위치 규칙이 있으면 따른다(예: `__imsi/yt_<videoId>/`). 없으면 `./video_research/<videoId>/`.
 - 로그 폴더 `LOG`: CLAUDE.md 규칙이 있으면 따른다(예: `logs/yt-dlp/`). 없으면 `OUT/_logs/`.
 - 스크립트 위치 `S=~/.claude/skills/video-tool-research/scripts`.
 

@@ -7,8 +7,7 @@ transcript=$(jq -r '.transcript_path // ""' <<<"$input")
 sid=$(jq -r '.session_id // "nosession"' <<<"$input")
 active=$(jq -r '.stop_hook_active // false' <<<"$input")
 root="${CLAUDE_PROJECT_DIR:-$PWD}"
-# Projects that adopted the __imsi/ temp-folder rule keep checklists in __imsi/plans; others keep the old path.
-if [ -d "$root/__imsi" ]; then dir="$root/__imsi/plans"; else dir="$root/__ClaudeCodeCLI/plans"; fi
+dir="$root/__imsi/plans"
 [ -d "$dir" ] && [ -f "$transcript" ] || exit 0
 
 # Session isolation: only plan files this session wrote with Write/Edit. A file name that merely appears
