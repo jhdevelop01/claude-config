@@ -32,13 +32,18 @@ fi
 
 [ "${1:-}" = "--links" ] && exit 0
 
-# 스킬·MCP가 쓰는 CLI
+# 스킬·MCP가 쓰는 CLI + 개발 환경 패키지(Brewfile: brew·cask·npm 전역)
 if command -v brew >/dev/null; then brew bundle --file "$REPO/Brewfile" || echo "경고: brew bundle 일부 실패" >&2
 else echo "brew 없음: Brewfile 건너뜀 (macOS 외 환경은 수동 설치)" >&2; fi
 if command -v uv >/dev/null; then
   grep -vE '^\s*(#|$)' "$REPO/uv-tools.txt" | while read -r spec; do
     read -ra args <<< "$spec"   # 줄 안의 --python 같은 옵션을 인자로 나눈다(glob 확장 없음: headroom-ai[all])
     uv tool install "${args[@]}" >/dev/null 2>&1 && echo "uv tool: ${args[0]}" || echo "경고: uv tool 실패 $spec" >&2
+  done
+fi
+if command -v pipx >/dev/null; then
+  grep -vE '^\s*(#|$)' "$REPO/pipx-tools.txt" | while read -r spec; do
+    pipx install "$spec" >/dev/null 2>&1 && echo "pipx: $spec" || echo "경고: pipx 실패 $spec" >&2
   done
 fi
 

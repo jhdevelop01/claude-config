@@ -1,0 +1,4 @@
+# pipx install 인자(한 줄에 하나). uv 대신 pipx로 설치해 둔 파이썬 CLI
+it2
+poetry
+poetry-add-requirements-txt

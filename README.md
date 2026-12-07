@@ -2,6 +2,8 @@
 
 Claude Code 개인 설정(직접 만든 스킬·훅·에이전트·커맨드·CLAUDE.md·settings)을 새 PC에 재현하는 저장소.
 
+Claude Code 도구(스킬·플러그인·에이전트·커맨드·훅·MCP·CLI) 전체와 각 도구를 무엇이 설치하는지·원본 git·중복 설치 주의는 [TOOLS.md](TOOLS.md)에 있다.
+
 ## 새 PC에서
 로그인 없이 받을 수 있다(공개 저장소). Claude 로그인만 한 번 필요하다.
 
@@ -58,8 +60,9 @@ cd ./03_sources/claude-config && ./install.sh
 | gstack | `garrytan/gstack` clone 후 `./setup` |
 | `plugins.txt` | `claude plugin install` |
 | `mcp/install-mcp.sh` | user 범위 MCP 5개 등록 |
-| `Brewfile` | 스킬·MCP·훅이 쓰는 CLI (`brew bundle`) |
+| `Brewfile` | 위: 스킬·MCP·훅이 쓰는 CLI / 아래: 개발 환경 전체(brew·cask·npm 전역) (`brew bundle`) |
 | `uv-tools.txt` | agent-reach, graphify, mineru 등 파이썬 CLI (`uv tool install`) |
+| `pipx-tools.txt` | it2, poetry 등 pipx로 설치한 파이썬 CLI (`pipx install`) |
 | `agent-teams-protocol.md` | `~/.claude/` 에 링크 |
 
 - 기존 파일은 `~/.claude/backups/claude-config-<시각>/` 으로 옮기고 지우지 않는다. 재실행해도 안전하다.
@@ -67,11 +70,14 @@ cd ./03_sources/claude-config && ./install.sh
 - `settings.json`은 Claude Code가 직접 고쳐 쓰므로 링크하지 않는다. 바꿨다면
   `sed "s#$HOME#__HOME__#g" ~/.claude/settings.json > settings.template.json` 로 반영.
 - 링크만 다시 걸려면 `./install.sh --links`.
+- 패키지를 새로 깔았다면 `brew bundle dump --file=- --no-vscode` 출력과 `Brewfile`을 비교해 빠진 줄을 옮긴다(uv 줄은 `uv-tools.txt`로).
+  `brew bundle`은 기본으로 오래된 패키지도 업그레이드한다. 설치만 하려면 `brew bundle --no-upgrade --file Brewfile`.
 
 ## 포함하지 않는 것
 - 계정 동기화 항목(claude.ai 커넥터, `anthropic-skills:*`, `data` 플러그인): 로그인하면 따라온다.
 - 프로젝트 폴더 안의 설정(프로젝트 `.claude/settings.local.json`, 프로젝트 MCP·훅): 각 프로젝트 저장소에 둔다.
 - Claude 앱·계정에 딸린 것(내장 도구, Desktop 확장, KimiCU.app 같은 앱).
+- cask가 아닌 앱(Docker Desktop, VS Code, Cursor, JetBrains 등), VS Code·Cursor 확장, pip·conda·gem 패키지, pyenv·nvm 런타임 버전.
 
 ## 직접 만든 스킬: plan-do 계열
 `plan-do`, `plan-check`, `plan-do-code`, `plan-do-project` 와 훅 `hooks/plan-guard-v2.sh`, `hooks/plan-audit.sh` 가 한 세트다.
