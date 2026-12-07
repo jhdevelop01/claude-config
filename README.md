@@ -3,21 +3,40 @@
 Claude Code 개인 설정(직접 만든 스킬·훅·에이전트·커맨드·CLAUDE.md·settings)을 새 PC에 재현하는 저장소.
 
 ## 새 PC에서
+로그인 없이 받을 수 있다(공개 저장소). Claude 로그인만 한 번 필요하다.
+
+**1. 준비 도구** — git, jq, curl, **Node 20 이상**(npx), uv, Claude Code. 선택: godot, KimiCU.app(macOS).
+- macOS (Homebrew 전제)
+  ```bash
+  brew install git jq node uv
+  npm install -g @anthropic-ai/claude-code
+  ```
+- Linux 서버 (Ubuntu/Debian) — apt 기본 Node 18 은 playwright MCP가 실패하므로 NodeSource로 22를 깐다.
+  ```bash
+  sudo apt update && sudo apt install -y git jq curl unzip
+  curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
+  curl -LsSf https://astral.sh/uv/install.sh | sh   # 설치 후 터미널 새로 열기
+  sudo npm install -g @anthropic-ai/claude-code
+  ```
+  스킬이 쓰는 CLI(선택): `sudo apt install -y ffmpeg pandoc poppler-utils imagemagick tmux`
+
+**2. Claude 로그인** — `claude` 실행 → 로그인 → `/exit`
+
+**3. 받기 + 설치**
 ```bash
-gh auth login
 git clone https://github.com/jhdevelop01/claude-config.git ~/Projects/claude-config
-~/Projects/claude-config/install.sh
+cd ~/Projects/claude-config && ./install.sh
 ```
-전제: git, jq, curl, **Node 20 이상**(npx), uv, Claude Code. 선택: godot, KimiCU.app(macOS).
-- 저장소가 비공개라 clone 전에 `gh auth login` 이 필요하다.
-- macOS: Homebrew가 있으면 `Brewfile` 로 나머지 CLI를 설치한다.
-- Linux 서버: brew 대신 직접 설치한다. 예) Ubuntu
-  `sudo apt-get install -y git jq curl ffmpeg pandoc poppler-utils imagemagick tmux` ,
-  Node 20+ 는 NodeSource·nvm 으로(apt 기본 Node 18 은 playwright MCP가 실패),
-  uv 는 `curl -LsSf https://astral.sh/uv/install.sh | sh` .
-  playwright MCP·gstack 브라우저를 쓰려면 Chromium 시스템 라이브러리가 필요하다: `sudo npx playwright install-deps chromium`.
+
+**4. 확인** — Claude Code를 다시 열고 `/plan-do` 등 스킬이 보이는지, `claude mcp list`로 MCP 연결을 본다.
+
+**Linux에서 브라우저 기능**(playwright MCP·gstack 브라우저)을 쓰려면 한 번: `sudo npx playwright install-deps chromium`
+
+참고
+- macOS는 Homebrew가 있으면 `install.sh`가 `Brewfile`로 나머지 CLI도 설치한다.
+- 설치 로그의 `경고:` 줄만 확인하면 된다. 원인을 고치고 다시 실행해도 안전하다.
 - gstack은 설치 시점의 최신판을 받는다(이 PC와 일부 스킬 이름이 다를 수 있음). 업데이트는 `/gstack-upgrade`.
-- 설치 로그의 `경고:` 줄만 확인하면 된다. 다시 실행해도 안전하다.
+- 이후 바뀐 내용 반영: `cd ~/Projects/claude-config && git pull && ./install.sh --links`
 
 ## 구성
 | 경로 | 설치 방식 |
