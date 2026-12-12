@@ -25,12 +25,11 @@ Claude Code 도구(스킬·플러그인·에이전트·커맨드·훅·MCP·CLI)
 **2. Claude 로그인** — `claude` 실행 → 로그인 → `/exit`
 
 **3. 받기 + 설치**
-작업할 폴더(예: 홈)에서 실행한다.
 ```bash
-git clone https://github.com/jhdevelop01/claude-config.git ./03_sources/claude-config
-cd ./03_sources/claude-config && ./install.sh
+git clone https://github.com/jhdevelop01/claude-config.git ~/claude-config
+cd ~/claude-config && ./install.sh
 ```
-- 위치는 어디든 된다: `install.sh`는 자기가 있는 폴더를 기준으로 동작한다.
+- 위치는 어디든 된다: `install.sh`는 자기가 있는 폴더를 기준으로 동작한다. 다만 프로젝트 폴더 안은 피한다. 프로젝트를 옮기거나 이름을 바꾸면 링크가 모두 끊긴다.
 - **받은 폴더를 옮기거나 지우지 않는다.** `~/.claude`의 스킬·훅·CLAUDE.md가 이 폴더를 가리키는 링크라서, 폴더가 없어지면 함께 사라진다.
 - 한 PC에 한 곳만 받는다. 두 곳에서 번갈아 실행하면 마지막에 실행한 폴더로 링크가 바뀐다.
 
